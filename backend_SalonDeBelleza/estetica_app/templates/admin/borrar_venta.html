@@ -1,0 +1,19 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Borrar Venta{% endblock %}
+
+{% block content %}
+<div class="card" style="background-color: var(--card-bg); border: 1px solid var(--border-color);">
+    <div class="card-header" style="background-color: var(--card-bg); border-bottom: 1px solid var(--border-color);">
+        <h2 class="h4 mb-0" style="color: var(--text-light);"><i class="fas fa-trash-alt me-2"></i>Confirmar Borrado</h2>
+    </div>
+    <div class="card-body">
+        <p style="color: var(--text-light);">¿Estás seguro de que deseas eliminar la venta con ID {{ venta.id_venta }}?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'ventas' %}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

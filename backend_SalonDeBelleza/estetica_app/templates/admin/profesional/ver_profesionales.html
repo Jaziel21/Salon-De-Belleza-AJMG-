@@ -1,0 +1,60 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Ver Profesionales{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="text-white">Gestión de Profesionales</h1>
+    <a href="{% url 'agregar_profesional' %}" class="btn btn-primary" style="background-color: var(--accent); border-color: var(--accent);"> 
+        <i class="fas fa-plus-circle me-2"></i>Agregar Nuevo Profesional
+    </a>
+</div>
+
+<div class="card" style="background-color: var(--card-bg);">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Apellido</th>
+                        <th>Especialidad</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Fecha de Contratación</th>
+                        <th>Salario</th>
+                        <th>Comisión</th>
+                        <th>Horario</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for profesional in profesionales %}
+                    <tr>
+                        <td>{{ profesional.id_profesional }}</td>
+                        <td>{{ profesional.nombre }}</td>
+                        <td>{{ profesional.apellido }}</td>
+                        <td>{{ profesional.especialidad }}</td>
+                        <td>{{ profesional.email }}</td>
+                        <td>{{ profesional.telefono }}</td>
+                        <td>{{ profesional.fecha_contratacion }}</td>
+                        <td>{{ profesional.salario_base }}</td>
+                        <td>{{ profesional.comision_porcentaje }}</td>
+                        <td>{{ profesional.horario_trabajo }}</td>
+                        <td>
+                            <a href="{% url 'actualizar_profesional' profesional.id_profesional %}" class="btn btn-sm btn-outline-light"><i class="fas fa-edit"></i></a>
+                            <a href="{% url 'borrar_profesional' profesional.id_profesional %}" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="11" class="text-center">No hay profesionales registrados.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -21,10 +21,10 @@
         create-venv = ''
           python -m venv .venv
           source .venv/bin/activate
-          pip install -r mysite/requirements.txt
+          pip install -r backend_SalonDeBelleza/requirements.txt
         '';
         # Open editors for the following files by default, if they exist:
-        default.openFiles = ["README.md" "mysite/mysite/urls.py"];
+        default.openFiles = ["README.md" "backend_SalonDeBelleza/backend_SalonDeBelleza/urls.py"];
       };
       # To run something each time the workspace is (re)started, use the `onStart` hook
     };

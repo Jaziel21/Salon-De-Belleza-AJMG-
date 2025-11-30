@@ -1,0 +1,62 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Actualizar Profesional{% endblock %}
+
+{% block content %}
+<h1 class="text-white mb-4">Actualizar Profesional</h1>
+
+<div class="card" style="background-color: var(--card-bg);">
+    <div class="card-body">
+        <form method="post" action="{% url 'realizar_actualizacion_profesional' profesional.id_profesional %}">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" value="{{ profesional.nombre }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="apellido" class="form-label">Apellido</label>
+                    <input type="text" class="form-control" id="apellido" name="apellido" value="{{ profesional.apellido }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="especialidad" class="form-label">Especialidad</label>
+                <input type="text" class="form-control" id="especialidad" name="especialidad" value="{{ profesional.especialidad }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" value="{{ profesional.email }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" value="{{ profesional.telefono }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="fecha_contratacion" class="form-label">Fecha de Contratación</label>
+                    <input type="date" class="form-control" id="fecha_contratacion" name="fecha_contratacion" value="{{ profesional.fecha_contratacion|date:'Y-m-d' }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="salario_base" class="form-label">Salario Base</label>
+                    <input type="number" step="0.01" class="form-control" id="salario_base" name="salario_base" value="{{ profesional.salario_base }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="comision_porcentaje" class="form-label">Comisión (%)</label>
+                    <input type="number" step="0.01" class="form-control" id="comision_porcentaje" name="comision_porcentaje" value="{{ profesional.comision_porcentaje }}" required style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">
+                </div>
+            </div>
+            <div class="mb-3">
+                <label for="horario_trabajo" class="form-label">Horario de Trabajo</label>
+                <textarea class="form-control" id="horario_trabajo" name="horario_trabajo" rows="3" style="background-color: #2c2c2c; color: #e0e0e0; border-color: #444;">{{ profesional.horario_trabajo }}</textarea>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'profesionales' %}" class="btn btn-secondary me-2">Cancelar</a>
+                <button type="submit" class="btn btn-primary" style="background-color: var(--accent); border-color: var(--accent);">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

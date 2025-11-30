@@ -1,0 +1,20 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Confirmar Eliminación{% endblock %}
+
+{% block content %}
+<h1 class="text-white mb-4">Confirmar Eliminación</h1>
+
+<div class="card" style="background-color: var(--card-bg);">
+    <div class="card-body">
+        <p class="text-white">¿Estás seguro de que quieres eliminar el servicio "{{ servicio.nombre }}"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'servicios' %}" class="btn btn-secondary me-2">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Eliminar</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

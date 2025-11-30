@@ -1,0 +1,21 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Confirmar Eliminación de Cita{% endblock %}
+
+{% block content %}
+<h1 class="text-white mb-4">Confirmar Eliminación</h1>
+
+<div class="card" style="background-color: var(--card-bg);">
+    <div class="card-body">
+        <p class="text-white">¿Estás seguro de que deseas eliminar la cita de <strong>{{ cita.cliente }}</strong> programada para el <strong>{{ cita.fecha_hora|date:"d/m/Y H:i" }}</strong>?</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'citas' %}" class="btn btn-secondary me-2">Cancelar</a>
+                <button type="submit" class="btn btn-danger">Eliminar Cita</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

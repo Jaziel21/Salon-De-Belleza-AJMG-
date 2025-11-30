@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estetica AJMG 28</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #1e1e2f;
+            --card-bg: #27293d;
+            --accent: #ff6b6b;
+            --accent-secondary: #ffc107;
+            --text-light: #f0f0f0;
+            --text-muted: #a0a0c0;
+            --border-color: #404258;
+            --input-bg: #31334a;
+        }
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .sidebar {
+            width: 260px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background-color: var(--card-bg);
+            padding-top: 20px;
+            border-right: 1px solid var(--border-color);
+            transition: all 0.3s;
+        }
+        .sidebar .logo {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .sidebar .logo i {
+            margin-right: 10px;
+        }
+        .sidebar .nav-link {
+            color: var(--text-light);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: rgba(255, 107, 107, 0.1);
+            border-left-color: var(--accent);
+            color: var(--accent);
+        }
+        .sidebar .nav-link .fa-fw {
+            margin-right: 15px;
+        }
+        .main-content {
+            margin-left: 260px;
+            padding: 30px;
+            transition: all 0.3s;
+        }
+
+        /* Estilos generales para tarjetas y tablas */
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+        .table {
+            background-color: var(--card-bg);
+            color: var(--text-light);
+        }
+        .table th, .table td {
+            border-color: var(--border-color);
+        }
+        .form-control, .form-select {
+            background-color: var(--input-bg);
+            color: var(--text-light);
+            border-color: var(--border-color);
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: var(--input-bg);
+            color: var(--text-light);
+            border-color: var(--accent);
+            box-shadow: 0 0 0 0.25rem rgba(255, 107, 107, 0.25);
+        }
+        .form-label {
+            color: #ffffff;
+        }
+        .btn-primary {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-spa"></i>Estética
+        </div>
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if request.path == '/panel/' %}active{% endif %}" href="{% url 'panel_admin' %}">
+                    <i class="fas fa-tachometer-alt fa-fw"></i>Dashboard
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'clientes' in request.path %}active{% endif %}" href="{% url 'ver_clientes' %}">
+                    <i class="fas fa-users fa-fw"></i>Clientes
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'profesionales' in request.path %}active{% endif %}" href="{% url 'profesionales' %}">
+                    <i class="fas fa-user-tie fa-fw"></i>Profesionales
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'servicios' in request.path %}active{% endif %}" href="{% url 'servicios' %}">
+                    <i class="fas fa-cut fa-fw"></i>Servicios
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'citas' in request.path %}active{% endif %}" href="{% url 'citas' %}">
+                    <i class="fas fa-calendar-alt fa-fw"></i>Citas
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'productos' in request.path %}active{% endif %}" href="{% url 'productos' %}">
+                    <i class="fas fa-box fa-fw"></i>Productos
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'ventas' in request.path %}active{% endif %}" href="{% url 'ventas' %}">
+                    <i class="fas fa-dollar-sign fa-fw"></i>Ventas
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

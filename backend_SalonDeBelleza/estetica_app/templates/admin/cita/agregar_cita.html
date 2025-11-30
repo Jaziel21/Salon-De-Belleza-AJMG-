@@ -1,0 +1,83 @@
+{% extends 'admin/base_admin.html' %}
+
+{% block title %}Agendar Nueva Cita{% endblock %}
+
+{% block content %}
+<h1 class="text-white mb-4">Agendar Nueva Cita</h1>
+
+<div class="card" style="background-color: var(--card-bg);">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_cliente" class="form-label">Cliente</label>
+                {{ form.id_cliente }}
+            </div>
+            <div class="mb-3">
+                <label for="id_servicio" class="form-label">Servicio</label>
+                {{ form.id_servicio }}
+            </div>
+            <div class="mb-3">
+                <label for="id_profesional" class="form-label">Profesional</label>
+                {{ form.id_profesional }}
+            </div>
+            <div class="mb-3">
+                <label for="id_fecha_cita" class="form-label">Fecha de la Cita</label>
+                {{ form.fecha_cita }}
+            </div>
+            <div class="mb-3">
+                <label for="id_hora_cita" class="form-label">Hora de la Cita</label>
+                {{ form.hora_cita }}
+            </div>
+            <div class="mb-3">
+                <label for="id_estado_cita" class="form-label">Estado</label>
+                {{ form.estado_cita }}
+            </div>
+            <div class="mb-3">
+                <label for="id_comentarios_cliente" class="form-label">Comentarios</label>
+                {{ form.comentarios_cliente }}
+            </div>
+            <div class="mb-3">
+                <label for="id_precio_final_cita" class="form-label">Precio Final</label>
+                {{ form.precio_final_cita }}
+            </div>
+            <div class="mb-3">
+                <label for="id_duracion_real_minutos" class="form-label">Duración (minutos)</label>
+                {{ form.duracion_real_minutos }}
+            </div>
+            <div class="d-flex justify-content-end">
+                <a href="{% url 'citas' %}" class="btn btn-secondary me-2">Cancelar</a>
+                <button type="submit" class="btn btn-primary" style="background-color: var(--accent); border-color: var(--accent);">Agendar Cita</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const servicioSelect = document.getElementById('{{ form.id_servicio.id_for_label }}');
+        const profesionalSelect = document.getElementById('{{ form.id_profesional.id_for_label }}');
+
+        servicioSelect.addEventListener('change', function() {
+            const servicioId = this.value;
+            if (servicioId) {
+                fetch(`/api/profesionales_por_servicio/${servicioId}/`)
+                    .then(response => response.json())
+                    .then(data => {
+                        profesionalSelect.innerHTML = '<option value="">---------</option>';
+                        data.forEach(profesional => {
+                            const option = document.createElement('option');
+                            option.value = profesional.id;
+                            option.textContent = profesional.nombre;
+                            profesionalSelect.appendChild(option);
+                        });
+                    });
+            } else {
+                profesionalSelect.innerHTML = '<option value="">---------</option>';
+            }
+        });
+    });
+</script>
+{% endblock %}
+{% endblock %}

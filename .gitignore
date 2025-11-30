@@ -1,2 +1,21 @@
-.venv
-__pycache__
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+local_settings.py
+db.sqlite3
+media/
+
+# Virtualenv
+.venv/
+venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+.idx/
+
+# macOS
+.DS_Store

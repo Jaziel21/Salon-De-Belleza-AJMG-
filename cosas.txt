@@ -1,0 +1,7 @@
+agregar boton de ver 
+porque no aparecen algunos
+campos en la seccion ver de los 
+productos
+
+
+oye en la seccion de ventas y Dashboard "Próximas Citas" quiero que quites ese fondo blanco que hay y pongas el fondo negro, como las otras secciones del sitio web
